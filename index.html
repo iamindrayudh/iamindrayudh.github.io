@@ -4,8 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0f5666">
+    <script>
+        try {
+            if (localStorage.getItem("theme") === "dark") {
+                document.documentElement.setAttribute("data-theme", "dark");
+                document.querySelector('meta[name="theme-color"]').setAttribute("content", "#121110");
+            }
+        } catch (e) {}
+    </script>
     <title>Indrayudh Mandal | Speech NLP · Evaluation</title>
-    <meta name="description" content="Indrayudh Mandal — ML researcher at Deccan AI and speech NLP researcher at Lingo Labs, IIT Gandhinagar.">
+    <meta name="description" content="Indrayudh Mandal, ML researcher at Deccan AI and speech NLP researcher at Lingo Labs, IIT Gandhinagar.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
@@ -32,6 +40,22 @@
             --sidebar-w: 274px;
             --gap: 58px;
             --maxw: 1140px;
+        }
+
+        html[data-theme="dark"] {
+            color-scheme: dark;
+            --bg: #121110;
+            --surface: #1c1b19;
+            --surface-2: #262420;
+            --border: #3c3934;
+            --border-strong: #5a564e;
+            --text: #f4f1ea;
+            --text-soft: #d8d3c8;
+            --muted: #aaa498;
+            --accent: #8fd0d8;
+            --accent-hover: #c4eef2;
+            --accent-soft: #1a3336;
+            --accent-ring: rgba(143, 208, 216, 0.3);
         }
 
         * { box-sizing: border-box; }
@@ -295,15 +319,43 @@
         }
 
         .btn-primary {
-            background: var(--accent);
-            border-color: var(--accent);
+            background: #0f5666;
+            border-color: #0f5666;
             color: #fff;
         }
 
         .btn-primary:hover {
-            background: var(--accent-hover);
-            border-color: var(--accent-hover);
+            background: #14707f;
+            border-color: #14707f;
             color: #fff;
+        }
+
+        .theme-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            margin-top: 14px;
+            padding: 8px 12px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-strong);
+            background: var(--surface-2);
+            color: var(--text-soft);
+            font: inherit;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .theme-toggle:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
         }
 
         h2 {
@@ -628,6 +680,10 @@
                         <i class="fa-solid fa-envelope" aria-hidden="true"></i>
                     </a>
                 </div>
+                <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
+                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                    <span>Dark mode</span>
+                </button>
             </div>
 
             <nav class="site-nav" aria-label="Section navigation">
@@ -656,7 +712,7 @@
                     <p class="hero-tagline">
                         ML Researcher at <a href="https://www.deccan.ai/">Deccan AI</a>
                         and Speech NLP Researcher at <a href="https://lingo.iitgn.ac.in/">Lingo Labs</a>,
-                        <a href="https://iitgn.ac.in/">IIT Gandhinagar</a> —
+                        <a href="https://iitgn.ac.in/">IIT Gandhinagar</a>,
                         working on speech models, evaluation systems, and Voice AI.
                     </p>
                     <div class="hero-actions">
@@ -689,21 +745,21 @@
                     <li>
                         <strong>[December 2026]</strong>
                         <a href="https://huggingface.co/LingoIITGN/Manushya-7B">Manushya-7B</a>
-                        weights are live on Hugging Face — a full-duplex Hindi speech-to-speech model from
+                        weights are live on Hugging Face, a full-duplex Hindi speech-to-speech model from
                         <a href="https://lingo.iitgn.ac.in/">Lingo Labs</a>, IIT Gandhinagar.
                     </li>
                     <li>
                         <strong>[November 2026]</strong>
                         Released
                         <a href="https://www.deccan.ai/research/introducing-voxclash-s2s">VoxClash S2S</a>
-                        at Deccan AI — a speech-to-speech benchmark of live phone-support calls that grades what each model did and what it told the caller.
+                        at Deccan AI, a speech-to-speech benchmark of live phone-support calls that grades what each model did and what it told the caller.
                         <a href="https://www.deccan.ai/research">Research</a>.
                     </li>
                     <li>
                         <strong>[November 2026]</strong>
                         Benchmarked
-                        <a href="https://iamindrayudh.github.io/indic-diarization/">Indic multi-party conversational diarization</a>
-                        — three systems scored on 12 languages and 273 hours.
+                        <a href="https://iamindrayudh.github.io/indic-diarization/">Indic multi-party conversational diarization</a>,
+                        three systems scored on 12 languages and 273 hours.
                         <a href="https://x.com/iamindrayudh/status/2119730482443399646">Post</a>.
                     </li>
                     <li>
@@ -717,64 +773,64 @@
                     <li>
                         <strong>[October 2026]</strong>
                         Wrote about
-                        <a href="https://www.deccan.ai/research/introducing-voxclash-tts-2-0">VoxClash TTS 2.0</a>
-                        — the leaderboard now covers nine languages and ranks models by use case.
+                        <a href="https://www.deccan.ai/research/introducing-voxclash-tts-2-0">VoxClash TTS 2.0</a>.
+                        The leaderboard now covers nine languages and ranks models by use case.
                     </li>
                     <li>
                         <strong>[September 2026]</strong>
                         <a href="https://www.deccan.ai/voxclash-tts-leaderboard">VoxClash</a>
-                        by Deccan AI went live — a blind, human-preference arena for evaluating text-to-speech models.
-                    </li>
-                    <li>
-                        <strong>[April 2026]</strong>
-                        Our
-                        <a href="https://www.deccan.ai/research/if-benchmark-constraint-choice-predicts-failure-rate-better-than-model-choice">instruction-following benchmark</a>
-                        at Deccan AI is out — we evaluated multi-constraint prompts on frontier models, and constraint type predicted failure rate better than model choice.
-                    </li>
-                    <li>
-                        <strong>[February 2026]</strong>
-                        Attended the
-                        <a href="https://www.linkedin.com/posts/iamindrayudh_visited-the-india-ai-impact-summit-2026-at-activity-7430091813648052224-YfeL">India AI Impact Summit 2026</a>
-                        in Delhi on 18 February. Met peers from IIT Gandhinagar and Lingo Labs, and teams at Soket AI Labs and BharatGen.
-                    </li>
-                    <li>
-                        <strong>[January 2026]</strong>
-                        Joined <a href="https://www.deccan.ai/">Deccan AI</a> as an ML Researcher.
-                    </li>
-                    <li>
-                        <strong>[December 2025]</strong>
-                        Attended
-                        <a href="https://www.linkedin.com/posts/iamindrayudh_indoml2025-activity-7407836104357367808-hRJ8">IndoML 2025</a>
-                        at BITS Pilani Hyderabad Campus as part of the Graduate Forum, with colleagues from Lingo Labs.
-                    </li>
-                    <li>
-                        <strong>[December 2025]</strong>
-                        Attended the
-                        <a href="https://www.linkedin.com/posts/gautham-bharati_regionalaiimpactconference2025-ai-tts-activity-7405125754184859648-rzzb">Regional AI Impact Conference 2025</a>
-                        at Mahatma Mandir, Gandhinagar — an IndiaAI pre-summit for the India–AI Impact Summit 2026, hosted with IIT Gandhinagar.
-                    </li>
-                    <li>
-                        <strong>[June 2025]</strong>
-                        Attended the
-                        <a href="https://lingo-iitgn.github.io/awards.html">Microsoft Research India Academic Summit 2025</a>
-                        virtually.
-                    </li>
-                    <li>
-                        <strong>[February 2025]</strong>
-                        Part of Lingo Labs at
-                        <a href="https://www.linkedin.com/posts/lingo-labs-iitgn_colab2025-ai-activity-7299649256741572608-mVUY">CoLab 2025</a>,
-                        IIT Gandhinagar’s Industry Open House, where the lab showcased work in responsible AI, AI for education, and NLP for India.
-                    </li>
-                    <li>
-                        <strong>[January 2025]</strong>
-                        Part of Team Lingo Labs at the
-                        <a href="https://www.linkedin.com/posts/iamindrayudh_curiosity-carnival-at-indian-institute-activity-7287013217699090432-7oT6">Curiosity Carnival</a>
-                        at IIT Gandhinagar.
+                        by Deccan AI went live: a blind, human-preference arena for evaluating text-to-speech models.
                     </li>
                 </ul>
                 <details class="more">
                     <summary>Earlier news</summary>
                     <ul class="news-feed">
+                        <li>
+                            <strong>[April 2026]</strong>
+                            Our
+                            <a href="https://www.deccan.ai/research/if-benchmark-constraint-choice-predicts-failure-rate-better-than-model-choice">instruction-following benchmark</a>
+                            at Deccan AI is out. We evaluated multi-constraint prompts on frontier models, and constraint type predicted failure rate better than model choice.
+                        </li>
+                        <li>
+                            <strong>[February 2026]</strong>
+                            Attended the
+                            <a href="https://www.linkedin.com/posts/iamindrayudh_visited-the-india-ai-impact-summit-2026-at-activity-7430091813648052224-YfeL">India AI Impact Summit 2026</a>
+                            in Delhi on 18 February. Met peers from IIT Gandhinagar and Lingo Labs, and teams at Soket AI Labs and BharatGen.
+                        </li>
+                        <li>
+                            <strong>[January 2026]</strong>
+                            Joined <a href="https://www.deccan.ai/">Deccan AI</a> as an ML Researcher.
+                        </li>
+                        <li>
+                            <strong>[December 2025]</strong>
+                            Attended
+                            <a href="https://www.linkedin.com/posts/iamindrayudh_indoml2025-activity-7407836104357367808-hRJ8">IndoML 2025</a>
+                            at BITS Pilani Hyderabad Campus as part of the Graduate Forum, with colleagues from Lingo Labs.
+                        </li>
+                        <li>
+                            <strong>[December 2025]</strong>
+                            Attended the
+                            <a href="https://www.linkedin.com/posts/gautham-bharati_regionalaiimpactconference2025-ai-tts-activity-7405125754184859648-rzzb">Regional AI Impact Conference 2025</a>
+                            at Mahatma Mandir, Gandhinagar, an IndiaAI pre-summit for the India-AI Impact Summit 2026, hosted with IIT Gandhinagar.
+                        </li>
+                        <li>
+                            <strong>[June 2025]</strong>
+                            Attended the
+                            <a href="https://lingo-iitgn.github.io/awards.html">Microsoft Research India Academic Summit 2025</a>
+                            virtually.
+                        </li>
+                        <li>
+                            <strong>[February 2025]</strong>
+                            Part of Lingo Labs at
+                            <a href="https://www.linkedin.com/posts/lingo-labs-iitgn_colab2025-ai-activity-7299649256741572608-mVUY">CoLab 2025</a>,
+                            IIT Gandhinagar’s Industry Open House, where the lab showcased work in responsible AI, AI for education, and NLP for India.
+                        </li>
+                        <li>
+                            <strong>[January 2025]</strong>
+                            Part of Team Lingo Labs at the
+                            <a href="https://www.linkedin.com/posts/iamindrayudh_curiosity-carnival-at-indian-institute-activity-7287013217699090432-7oT6">Curiosity Carnival</a>
+                            at IIT Gandhinagar.
+                        </li>
                         <li>
                             <strong>[June 2024]</strong>
                             Secured admission to
@@ -793,7 +849,7 @@
                 <ul class="cv-list">
                     <li>
                         <div class="cv-body">
-                            <p class="cv-line"><strong>Deccan AI</strong> (January 2026 — present)</p>
+                            <p class="cv-line"><strong>Deccan AI</strong> (January 2026 to present)</p>
                             <p class="cv-line">ML Researcher</p>
                             <p class="cv-line cv-detail">Designed the evaluation plan for <a href="https://www.deccan.ai/voxclash-tts-leaderboard">VoxClash</a>, a blind human-preference TTS leaderboard across Indic and Indian-English voices.</p>
                             <p class="cv-line cv-detail">Worked on the <a href="https://www.deccan.ai/research/if-benchmark-constraint-choice-predicts-failure-rate-better-than-model-choice">instruction-following benchmark</a> evaluating multi-constraint prompts on frontier models.</p>
@@ -809,7 +865,7 @@
                     </li>
                     <li>
                         <div class="cv-body">
-                            <p class="cv-line"><strong>Lingo Labs, IIT Gandhinagar</strong> (2024 — present)</p>
+                            <p class="cv-line"><strong>Lingo Labs, IIT Gandhinagar</strong> (2024 to present)</p>
                             <p class="cv-line">Graduate Researcher / Speech NLP Researcher</p>
                             <p class="cv-line cv-detail">Built <a href="https://x.com/iamindrayudh/status/2114812261789528385">Manushya-7B</a>, an open-weight full-duplex speech-to-speech model.</p>
                             <p class="cv-line cv-detail">Built an ASR system for Indic languages from scratch, along with TTS.</p>
@@ -823,7 +879,7 @@
                     </li>
                     <li>
                         <div class="cv-body">
-                            <p class="cv-line"><strong>Wipro Technologies</strong>, Bengaluru (2022 — 2023)</p>
+                            <p class="cv-line"><strong>Wipro Technologies</strong>, Bengaluru (2022 to 2023)</p>
                             <p class="cv-line">Software Developer</p>
                             <p class="cv-line cv-detail">Transformed legacy COBOL modules into efficient JCL scripts, reducing processing time by about 40%.</p>
                             <p class="cv-line cv-detail">Reduced defect leakage by around 30%, improving compliance and software quality.</p>
@@ -932,7 +988,7 @@
                 <ul class="cv-list">
                     <li>
                         <div class="cv-body">
-                            <p class="cv-line"><strong>Indian Institute of Technology Gandhinagar</strong> (2024 — present)</p>
+                            <p class="cv-line"><strong>Indian Institute of Technology Gandhinagar</strong> (2024 to present)</p>
                             <p class="cv-line">M.Tech in Artificial Intelligence</p>
                             <p class="cv-line cv-detail">Research focus: NLP, ASR · Advisor: <a href="https://mayank4490.github.io/">Prof. Mayank Singh</a></p>
                         </div>
@@ -944,7 +1000,7 @@
                     </li>
                     <li>
                         <div class="cv-body">
-                            <p class="cv-line"><strong>Chandigarh University (CU-IDOL)</strong> (2022 — 2024)</p>
+                            <p class="cv-line"><strong>Chandigarh University (CU-IDOL)</strong> (2022 to 2024)</p>
                             <p class="cv-line">Masters in Computer Applications</p>
                         </div>
                         <div class="cv-marks">
@@ -955,7 +1011,7 @@
                     </li>
                     <li>
                         <div class="cv-body">
-                            <p class="cv-line"><strong>Maulana Abul Kalam Azad University of Technology (WBUT)</strong> (2019 — 2022)</p>
+                            <p class="cv-line"><strong>Maulana Abul Kalam Azad University of Technology (WBUT)</strong> (2019 to 2022)</p>
                             <p class="cv-line">Bachelors in Computer Applications</p>
                         </div>
                         <div class="cv-marks">
@@ -1027,5 +1083,31 @@
         <p>&copy; 2026 Indrayudh Mandal</p>
         <p>“Attention is all you need?”</p>
     </footer>
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var btn = document.getElementById("theme-toggle");
+            var meta = document.querySelector('meta[name="theme-color"]');
+            function apply(theme) {
+                var dark = theme === "dark";
+                if (dark) root.setAttribute("data-theme", "dark");
+                else root.removeAttribute("data-theme");
+                if (meta) meta.setAttribute("content", dark ? "#121110" : "#0f5666");
+                if (!btn) return;
+                btn.setAttribute("aria-pressed", dark ? "true" : "false");
+                btn.innerHTML = dark
+                    ? '<i class="fa-solid fa-sun" aria-hidden="true"></i><span>Light mode</span>'
+                    : '<i class="fa-solid fa-moon" aria-hidden="true"></i><span>Dark mode</span>';
+            }
+            apply(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+            if (btn) {
+                btn.addEventListener("click", function () {
+                    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+                    try { localStorage.setItem("theme", next); } catch (e) {}
+                    apply(next);
+                });
+            }
+        })();
+    </script>
 </body>
 </html>

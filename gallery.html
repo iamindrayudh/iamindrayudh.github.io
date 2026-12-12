@@ -4,6 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0f5666">
+    <script>
+        try {
+            if (localStorage.getItem("theme") === "dark") {
+                document.documentElement.setAttribute("data-theme", "dark");
+                document.querySelector('meta[name="theme-color"]').setAttribute("content", "#121110");
+            }
+        } catch (e) {}
+    </script>
     <title>Gallery | Indrayudh Mandal</title>
     <meta name="description" content="Photos from conferences and lab events: India AI Impact Summit, IndoML, CoLab, and the Curiosity Carnival.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,6 +39,21 @@
             --sidebar-w: 274px;
             --gap: 58px;
             --maxw: 1140px;
+        }
+
+        html[data-theme="dark"] {
+            color-scheme: dark;
+            --bg: #121110;
+            --surface: #1c1b19;
+            --surface-2: #262420;
+            --border: #3c3934;
+            --border-strong: #5a564e;
+            --text: #f4f1ea;
+            --text-soft: #d8d3c8;
+            --muted: #aaa498;
+            --accent: #8fd0d8;
+            --accent-hover: #c4eef2;
+            --accent-soft: #1a3336;
         }
 
         * { box-sizing: border-box; }
@@ -323,6 +346,34 @@
             font-size: 0.82rem;
         }
 
+        .theme-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            margin-top: 14px;
+            padding: 8px 12px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-strong);
+            background: var(--surface-2);
+            color: var(--text-soft);
+            font: inherit;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .theme-toggle:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
         .site-footer p { margin: 4px 0; }
 
         @media (max-width: 900px) {
@@ -368,6 +419,10 @@
                         <i class="fa-solid fa-envelope" aria-hidden="true"></i>
                     </a>
                 </div>
+                <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
+                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                    <span>Dark mode</span>
+                </button>
             </div>
 
             <nav class="site-nav" aria-label="Section navigation">
@@ -530,6 +585,32 @@
                 dialog.showModal();
             });
         });
+    </script>
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var btn = document.getElementById("theme-toggle");
+            var meta = document.querySelector('meta[name="theme-color"]');
+            function apply(theme) {
+                var dark = theme === "dark";
+                if (dark) root.setAttribute("data-theme", "dark");
+                else root.removeAttribute("data-theme");
+                if (meta) meta.setAttribute("content", dark ? "#121110" : "#0f5666");
+                if (!btn) return;
+                btn.setAttribute("aria-pressed", dark ? "true" : "false");
+                btn.innerHTML = dark
+                    ? '<i class="fa-solid fa-sun" aria-hidden="true"></i><span>Light mode</span>'
+                    : '<i class="fa-solid fa-moon" aria-hidden="true"></i><span>Dark mode</span>';
+            }
+            apply(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+            if (btn) {
+                btn.addEventListener("click", function () {
+                    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+                    try { localStorage.setItem("theme", next); } catch (e) {}
+                    apply(next);
+                });
+            }
+        })();
     </script>
 </body>
 </html>
